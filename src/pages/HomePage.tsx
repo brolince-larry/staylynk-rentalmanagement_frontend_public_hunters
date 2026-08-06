@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, BadgeCheck, Building2, Clock, Heart, Map as MapIcon, Play, Star } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Building2, Clock, Heart, Map as MapIcon, Play, ShieldCheck, Star } from 'lucide-react';
 import { useHomeData } from '../api/listingApi';
 import { useStore } from '../stores/listingStore';
 import { ListingCard } from '../components/shared/ListingCard';
@@ -29,8 +29,8 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#f7f7f4] text-slate-950 dark:bg-[#0d0d14] dark:text-white">
       <Seo
-        title="StayLynk | Verified House Hunting in Kenya"
-        description="Find verified rentals with smart search, short video tours, smart filters, maps, and viewing booking on StayLynk."
+        title="StayLynk | Property Management & Rental Platform in Kenya"
+        description="StayLynk is Kenya's property management platform helping landlords, property managers, caretakers and tenants manage rent, maintenance, vacancies, house hunting and rental payments."
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
@@ -52,22 +52,21 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto grid min-h-[calc(100vh-4rem)] max-w-[1480px] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:px-8">
           <div className="max-w-4xl">
-            {/* AI-guided discovery badge — disabled until v2 */}
-            {/* <motion.div
+            <motion.div
               className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-black uppercase text-white/85 backdrop-blur"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <Sparkles size={13} />
-              AI guided rental discovery
-            </motion.div> */}
+              <ShieldCheck size={13} />
+              Property management & rental platform
+            </motion.div>
             <motion.h1
               className="max-w-4xl text-5xl font-black leading-[1.02] text-white sm:text-6xl lg:text-7xl"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
             >
-              Find the home that matches how you actually live.
+              Property Management Platform for Modern Landlords in Kenya
             </motion.h1>
             <motion.p
               className="mt-5 max-w-2xl text-base font-semibold leading-7 text-white/70 sm:text-lg"
@@ -75,10 +74,22 @@ export default function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.16 }}
             >
-              Search naturally, watch short tours, compare verified homes, and book viewings without chasing stale listings.
+              StayLynk is a property management platform built in Kenya. It helps landlords, property managers, caretakers and tenants manage rentals, rent collection, maintenance, verified listings, vacancies and communication from one secure cloud platform.
             </motion.p>
 
-            <div className="mt-8 max-w-3xl">
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/list-property"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-black text-slate-950 shadow-md transition hover:bg-white/90"
+              >
+                Manage your property
+              </Link>
+            </div>
+
+            <p className="mt-8 max-w-2xl text-sm font-bold uppercase tracking-wide text-white/50">
+              Looking for a home instead? Search verified rentals below.
+            </p>
+            <div className="mt-3 max-w-3xl">
               <PlainSearchBox />
             </div>
 

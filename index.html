@@ -4,7 +4,29 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StayLynk — AI House Hunting in Kenya</title>
+    <title>StayLynk | Property Management & Rental Platform in Kenya</title>
+    <meta
+      name="description"
+      content="StayLynk is Kenya's property management platform helping landlords, property managers, caretakers and tenants manage rent, maintenance, vacancies, house hunting and rental payments."
+    />
+    <!--
+      Static entity schema — deliberately placed in the raw HTML (not injected
+      client-side via react-helmet-async) so crawlers that don't execute JS
+      still see who StayLynk is. Page-specific JSON-LD (WebSite search action,
+      Accommodation, etc.) is still added per-route via the Seo component.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "StayLynk",
+        "url": "https://staylynk.co.ke",
+        "logo": "https://staylynk.co.ke/logo.svg",
+        "description": "StayLynk is Kenya's property management platform helping landlords, property managers, caretakers and tenants manage rent, maintenance, vacancies, house hunting and rental payments.",
+        "email": "hello@staylynk.com",
+        "areaServed": "KE"
+      }
+    </script>
     <script>
       (function () {
         try {
